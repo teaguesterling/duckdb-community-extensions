@@ -1,7 +1,7 @@
 extension:
   name: duck_hunt
   description: Parse and analyze test results, build outputs, and CI/CD pipeline logs from 110+ formats with severity filtering, format auto-detection, and context extraction
-  version: 1.14.0
+  version: 1.14.1
   language: C++
   build: cmake
   license: Apache-2.0
@@ -16,7 +16,7 @@ extension:
 repo:
   github: teaguesterling/duck_hunt
   andium: 68ca1c4676f706980a6503c19b789f5224596b4d
-  ref: 72149b4fdabdfbf4bb231c81123832c428cc93a3
+  ref: 0231e9b2cecdd8b38e83c12361058ef0097852d8
   # variegata pins the v1.5.6 track. scripts/build.py sends a v1.5.6 build here when
   # present and to `ref` otherwise, and unlike ref_next it has no skip branch -- so
   # once `ref` is 2.0-only a v1.5.6 build would fail rather than be skipped. Equal to
@@ -24,6 +24,11 @@ repo:
   variegata: 72149b4fdabdfbf4bb231c81123832c428cc93a3
   # ref_next == ref (deliberate): validate the shipped release on v2.0-cyanoptera
   # rather than skipping it.
+  #
+  # v1.14.1 (tag v1.14.1) only changes the winston JSON parser (reads "msg" and
+  # "time"/"ts" when "message"/"timestamp" are absent). Built and tested on DuckDB
+  # v2.0.1 in duck_hunt CI (PR #89). variegata stays on v1.14.0: duck_hunt main no
+  # longer builds the v1.5.6 line, so this commit is not checked there.
   #
   # v1.14.0 (tag v1.14.0) RESTORES the v2.0 build. Cyanoptera made the
   # ParserOptions default constructor private, which broke
@@ -40,7 +45,7 @@ repo:
   # when cyanoptera privatised ParserOptions. A ref_next claim has a shelf life:
   # the next-line branch moves under a pinned ref, so "verified green" ages into
   # "was green once". Re-check against a current cyanoptera leg before trusting it.
-  ref_next: 72149b4fdabdfbf4bb231c81123832c428cc93a3
+  ref_next: 0231e9b2cecdd8b38e83c12361058ef0097852d8
 
 docs:
   readme: https://duck-hunt.readthedocs.io/
